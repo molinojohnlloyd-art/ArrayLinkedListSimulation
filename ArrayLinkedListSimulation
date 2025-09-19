@@ -1,0 +1,138 @@
+/*
+ * Name: John Lloyd Molino
+ * Section: IT - 2A
+ * Date: September 19, 2025
+ *
+ * Description:
+ * This program simulates a linked list behavior using arrays.
+ * It supports Queue operations (add, poll, peek) and Stack operation (pop).
+ */
+
+public class ArrayLinkedListSimulation {
+    private int[] data;   // Array to hold elements
+    private int size;     // Current number of elements
+
+    // Constructor - initialize with a default capacity
+    public ArrayLinkedListSimulation() {
+        data = new int[5]; // start with capacity of 5
+        size = 0;
+    }
+
+    /**
+     * Adds a new element at the end of the array.
+     * If the array is full, expand the capacity.
+     */
+    public void add(int value) {
+        if (size == data.length) {
+            expandCapacity();
+        }
+        data[size] = value;
+        size++;
+        System.out.println("Added: " + value);
+    }
+
+    /**
+     * Removes and returns the first element (like dequeue).
+     * Shifts remaining elements left.
+     * Returns -1 if empty.
+     */
+    public int poll() {
+        if (size == 0) {
+            System.out.println("Poll failed: Array is empty.");
+            return -1;
+        }
+        int first = data[0];
+        // Shift all elements to the left
+        for (int i = 1; i < size; i++) {
+            data[i - 1] = data[i];
+        }
+        size--;
+        System.out.println("Polled: " + first);
+        return first;
+    }
+
+    /**
+     * Returns the first element without removing it.
+     * Returns -1 if empty.
+     */
+    public int peek() {
+        if (size == 0) {
+            System.out.println("Peek failed: Array is empty.");
+            return -1;
+        }
+        System.out.println("Peeked: " + data[0]);
+        return data[0];
+    }
+
+    /**
+     * Removes and returns the last element (like pop in stack).
+     * Returns -1 if empty.
+     */
+    public int pop() {
+        if (size == 0) {
+            System.out.println("Pop failed: Array is empty.");
+            return -1;
+        }
+        int last = data[size - 1];
+        size--;
+        System.out.println("Popped: " + last);
+        return last;
+    }
+
+    /**
+     * Expands the capacity of the array when full.
+     */
+    private void expandCapacity() {
+        int newCapacity = data.length * 2;
+        int[] newData = new int[newCapacity];
+        for (int i = 0; i < data.length; i++) {
+            newData[i] = data[i];
+        }
+        data = newData;
+        System.out.println("Array capacity expanded to " + newCapacity);
+    }
+
+    /**
+     * Prints the current elements of the array.
+     */
+    public void printElements() {
+        System.out.print("Current elements: ");
+        for (int i = 0; i < size; i++) {
+            System.out.print(data[i] + " ");
+        }
+        System.out.println();
+    }
+
+    // Main method for testing
+    public static void main(String[] args) {
+        ArrayLinkedListSimulation list = new ArrayLinkedListSimulation();
+
+        // Add elements
+        list.add(10);
+        list.add(20);
+        list.add(30);
+        list.add(40);
+        list.add(50);
+        list.printElements();
+
+        // Test poll
+        list.poll();
+        list.printElements();
+
+        // Test peek
+        list.peek();
+        list.printElements();
+
+        // Test pop
+        list.pop();
+        list.printElements();
+
+        // Add more elements to trigger expansion
+        list.add(60);
+        list.add(70);
+        list.add(80);
+        list.add(90);
+        list.add(100);
+        list.printElements();
+    }
+}
